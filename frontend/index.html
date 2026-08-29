@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ARHAM · Trades Blotter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◆</span>
+    <span class="brand-name">ARHAM</span>
+    <span class="brand-sub">TRADES BLOTTER</span>
+  </div>
+  <div class="conn" id="conn">
+    <span class="conn-dot" id="connDot"></span>
+    <span id="connLabel">connecting…</span>
+  </div>
+</header>
+
+<section class="pull-panel">
+  <div class="pull-row">
+    <div class="pull-status" id="pullStatus">Waiting for feed…</div>
+    <div class="pull-figures">
+      <span id="pulledCount">0</span>
+      <span class="sep">/</span>
+      <span id="totalCount">—</span>
+      <span class="unit">trades</span>
+    </div>
+  </div>
+  <div class="ticker-track">
+    <div class="ticker-fill" id="tickerFill"></div>
+  </div>
+  <div class="pull-meta">
+    <span id="pullTiming">—</span>
+    <span id="pullNote" class="pull-note"></span>
+  </div>
+</section>
+
+<section class="blotter-wrap">
+  <table class="blotter">
+    <thead>
+      <tr>
+        <th>Trade ID</th>
+        <th>Client</th>
+        <th>Symbol</th>
+        <th class="num">Qty</th>
+        <th class="num">Price</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody id="blotterBody">
+      <tr class="empty-row"><td colspan="6">No trades pulled yet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="footer-note">
+  Live feed over a single WebSocket connection — no page refresh, no polling loop.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

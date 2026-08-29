@@ -1,0 +1,14 @@
+{
+  "name": "mock-bse-api",
+  "version": "1.0.0",
+  "description": "Mock BSE Exchange API - seeded trade data with a slow, paginated full pull",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

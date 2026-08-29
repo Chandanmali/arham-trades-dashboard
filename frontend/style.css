@@ -1,0 +1,219 @@
+:root {
+  --bg: #0b0e14;
+  --panel: #131822;
+  --panel-2: #171d29;
+  --border: #232a38;
+  --text: #e8ecf1;
+  --muted: #6b7686;
+  --green: #3ddc84;
+  --amber: #f0a83c;
+  --red: #ff5c5c;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+}
+
+/* ---------------- Top bar ---------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand-mark { color: var(--green); font-size: 14px; }
+.brand-name {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 16px;
+}
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.conn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.conn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 0.3s ease;
+}
+.conn-dot.live {
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6);
+  animation: pulse 1.8s infinite;
+}
+.conn-dot.error { background: var(--red); }
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); }
+}
+
+/* ---------------- Pull panel ---------------- */
+.pull-panel {
+  margin: 20px 28px 0;
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.pull-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pull-status {
+  font-size: 13px;
+  color: var(--amber);
+  font-weight: 500;
+}
+.pull-status.done { color: var(--green); }
+.pull-status.error { color: var(--red); }
+
+.pull-figures {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+}
+.pull-figures .sep { color: var(--muted); margin: 0 4px; }
+.pull-figures .unit {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: 6px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ticker-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.ticker-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--amber), var(--green));
+  transition: width 0.4s ease;
+}
+
+.pull-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.pull-note { color: var(--muted); }
+
+/* ---------------- Blotter table ---------------- */
+.blotter-wrap {
+  margin: 20px 28px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.blotter {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.blotter thead th {
+  text-align: left;
+  padding: 12px 16px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+}
+.blotter th.num, .blotter td.num { text-align: right; }
+
+.blotter tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+.blotter tbody tr:nth-child(even) { background: rgba(255,255,255,0.015); }
+.blotter tbody td {
+  padding: 9px 16px;
+  white-space: nowrap;
+}
+.blotter tbody td.client, .blotter tbody td.symbol { font-family: var(--sans); }
+
+.empty-row td {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+  font-family: var(--sans);
+}
+
+/* New-row push animation: this is the visual signature that a trade just
+   arrived via the live WebSocket push, not a page reload. */
+@keyframes rowArrive {
+  0%   { background-color: rgba(61, 220, 132, 0.28); }
+  100% { background-color: transparent; }
+}
+.row-new { animation: rowArrive 1.6s ease-out; }
+
+.footer-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 18px 0 28px;
+}
+
+/* ---------------- Focus & responsive ---------------- */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .topbar, .pull-panel, .blotter-wrap { margin-left: 12px; margin-right: 12px; }
+  .pull-figures { font-size: 16px; }
+  .blotter { font-size: 12px; }
+  .blotter thead th, .blotter tbody td { padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conn-dot.live { animation: none; }
+  .row-new { animation: none; background-color: rgba(61, 220, 132, 0.15); }
+}

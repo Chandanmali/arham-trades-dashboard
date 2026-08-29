@@ -1,0 +1,15 @@
+{
+  "name": "trades-backend",
+  "version": "1.0.0",
+  "description": "Pulls trades from the mock BSE API in short chunks and pushes them to the dashboard over WebSocket",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}
